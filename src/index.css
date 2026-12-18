@@ -1,0 +1,276 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 285 40% 99%;
+    --foreground: 275 45% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 275 45% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 275 45% 10%;
+    --primary: 331 81% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 268 68% 58%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 280 35% 96%;
+    --muted-foreground: 275 14% 40%;
+    --accent: 285 55% 95%;
+    --accent-foreground: 275 45% 18%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 280 25% 90%;
+    --input: 280 25% 90%;
+    --ring: 331 81% 55%;
+    --radius: 1rem;
+    --chart-1: 331 81% 55%;
+    --chart-2: 268 68% 58%;
+    --chart-3: 199 70% 48%;
+    --chart-4: 43 88% 60%;
+    --chart-5: 152 55% 45%;
+    --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --brand-pink: 331 81% 55%;
+    --brand-purple: 268 68% 45%;
+    --brand-plum: 274 60% 12%;
+    --sidebar-background: 280 40% 98%;
+    --sidebar-foreground: 275 20% 25%;
+    --sidebar-primary: 331 81% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 285 45% 95%;
+    --sidebar-accent-foreground: 275 45% 18%;
+    --sidebar-border: 280 25% 90%;
+    --sidebar-ring: 331 81% 55%;
+  }
+
+  .dark {
+    --background: 274 44% 6%;
+    --foreground: 285 30% 96%;
+    --card: 274 38% 10%;
+    --card-foreground: 285 30% 96%;
+    --popover: 274 38% 10%;
+    --popover-foreground: 285 30% 96%;
+    --primary: 331 85% 62%;
+    --primary-foreground: 274 44% 8%;
+    --secondary: 268 70% 66%;
+    --secondary-foreground: 274 44% 8%;
+    --muted: 274 25% 16%;
+    --muted-foreground: 280 16% 68%;
+    --accent: 274 30% 18%;
+    --accent-foreground: 285 30% 96%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 274 22% 20%;
+    --input: 274 22% 22%;
+    --ring: 331 85% 62%;
+    --brand-pink: 331 85% 62%;
+    --brand-purple: 268 70% 62%;
+    --brand-plum: 274 50% 8%;
+    --sidebar-background: 274 40% 8%;
+    --sidebar-foreground: 285 25% 90%;
+    --sidebar-primary: 331 85% 62%;
+    --sidebar-primary-foreground: 274 44% 8%;
+    --sidebar-accent: 274 28% 16%;
+    --sidebar-accent-foreground: 285 30% 96%;
+    --sidebar-border: 274 22% 20%;
+    --sidebar-ring: 331 85% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading tracking-tight;
+  }
+
+  ::selection {
+    background: hsl(var(--brand-pink) / 0.28);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .text-gradient {
+    background-image: linear-gradient(100deg, hsl(var(--brand-pink)), hsl(var(--brand-purple)) 65%, hsl(var(--brand-pink)));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .bg-brand-gradient {
+    background-image: linear-gradient(120deg, hsl(var(--brand-purple)) 0%, hsl(var(--brand-pink)) 100%);
+  }
+
+  .bg-brand-soft {
+    background-image: radial-gradient(120% 120% at 0% 0%, hsl(var(--brand-purple) / 0.16) 0%, transparent 55%),
+      radial-gradient(120% 120% at 100% 100%, hsl(var(--brand-pink) / 0.16) 0%, transparent 55%);
+  }
+
+  .surface {
+    @apply rounded-3xl border border-border bg-card;
+  }
+
+  .glass {
+    background: hsl(var(--card) / 0.72);
+    backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .ring-brand {
+    box-shadow: 0 0 0 1px hsl(var(--brand-pink) / 0.35), 0 18px 50px -24px hsl(var(--brand-purple) / 0.65);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ---------- Auth shell: colourful modern backdrop for sign in / sign up ---------- */
+.auth-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: hsl(var(--background));
+}
+
+.auth-shell::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: -2;
+  background:
+    radial-gradient(38% 34% at 16% 20%, hsl(var(--brand-pink) / 0.55) 0%, transparent 62%),
+    radial-gradient(44% 38% at 84% 16%, hsl(var(--brand-purple) / 0.55) 0%, transparent 64%),
+    radial-gradient(48% 44% at 76% 86%, hsl(199 82% 60% / 0.42) 0%, transparent 66%),
+    radial-gradient(42% 40% at 20% 84%, hsl(43 92% 62% / 0.38) 0%, transparent 68%);
+  filter: blur(46px) saturate(135%);
+}
+
+.auth-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(hsl(var(--foreground) / 0.10) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(72% 62% at 50% 42%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(72% 62% at 50% 42%, #000 0%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-shell::before {
+    animation: auth-drift 20s ease-in-out infinite alternate;
+  }
+  .auth-rise {
+    animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+@keyframes auth-drift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+  100% { transform: translate3d(2%, 2%, 0) scale(1.08); }
+}
+
+/* ---------- Hero (adapted from the designed hero section) ---------- */
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #180626;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 42% at 50% 8%, rgba(255, 92, 158, 0.34) 0%, rgba(255, 92, 158, 0) 70%),
+    radial-gradient(45% 35% at 50% 66%, rgba(253, 222, 240, 0.28) 0%, rgba(233, 176, 214, 0.12) 45%, rgba(233, 176, 214, 0) 100%),
+    linear-gradient(180deg, #1b0729 0%, #26093a 32%, #350c47 52%, #4a0f4d 70%, #671248 84%, #3a0b32 100%);
+}
+
+.hero-rings {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) perspective(680px) rotateX(62deg);
+  transform-origin: 50% 50%;
+  -webkit-mask-image: radial-gradient(closest-side, #000 54%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(closest-side, #000 54%, rgba(0, 0, 0, 0) 100%);
+}
+
+.hero-rings::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 214, 236, 0) 0 12.5px,
+    rgba(255, 214, 236, 0.5) 13px 14px,
+    rgba(255, 214, 236, 0) 14.5px 15px
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rings::before {
+    animation: hero-breathe 8s ease-in-out infinite;
+  }
+  .hero-rise {
+    animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-rise-1 { animation-delay: 0.05s; }
+  .hero-rise-2 { animation-delay: 0.14s; }
+  .hero-rise-3 { animation-delay: 0.22s; }
+  .hero-rise-4 { animation-delay: 0.3s; }
+  .hero-rise-5 { animation-delay: 0.4s; }
+}
+
+@keyframes hero-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-14px) rotate(1.5deg); }
+}
+
+.float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}

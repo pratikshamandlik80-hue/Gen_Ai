@@ -1,0 +1,99 @@
+{
+  "name": "Match",
+  "type": "object",
+  "properties": {
+    "user_a_id": {
+      "type": "string"
+    },
+    "user_b_id": {
+      "type": "string"
+    },
+    "pair_key": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "match",
+        "message_request"
+      ],
+      "default": "match",
+      "enumColors": [
+        "pink",
+        "purple"
+      ]
+    },
+    "last_message_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_message_preview": {
+      "type": "string"
+    },
+    "message_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "requested",
+        "accepted",
+        "declined"
+      ],
+      "default": "none",
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ]
+    },
+    "requested_by": {
+      "type": "string"
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_a_id",
+    "user_b_id",
+    "pair_key"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_a_id": "{{user.id}}"
+        },
+        {
+          "data.user_b_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_a_id": "{{user.id}}"
+        },
+        {
+          "data.user_b_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

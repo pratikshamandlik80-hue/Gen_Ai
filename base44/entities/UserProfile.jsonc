@@ -1,0 +1,177 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "date_of_birth": {
+      "type": "string",
+      "format": "date"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "woman",
+        "man",
+        "non-binary",
+        "other"
+      ]
+    },
+    "interested_in": {
+      "type": "string",
+      "enum": [
+        "women",
+        "men",
+        "everyone"
+      ]
+    },
+    "city": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "bio": {
+      "type": "string"
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "education": {
+      "type": "string"
+    },
+    "profession": {
+      "type": "string"
+    },
+    "relationship_goal": {
+      "type": "string",
+      "enum": [
+        "something casual",
+        "new friends",
+        "long-term",
+        "still figuring it out"
+      ]
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lifestyle": {
+      "type": "object",
+      "properties": {
+        "drinking": {
+          "type": "string"
+        },
+        "smoking": {
+          "type": "string"
+        },
+        "workout": {
+          "type": "string"
+        },
+        "diet": {
+          "type": "string"
+        }
+      }
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pref_age_min": {
+      "type": "number"
+    },
+    "pref_age_max": {
+      "type": "number"
+    },
+    "pref_distance_km": {
+      "type": "number"
+    },
+    "pref_interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "visible": {
+      "type": "boolean",
+      "default": true
+    },
+    "onboarding_complete": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_active": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "boost_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "suspended": {
+      "type": "boolean",
+      "default": false
+    },
+    "suspended_reason": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_id",
+    "full_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.user_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

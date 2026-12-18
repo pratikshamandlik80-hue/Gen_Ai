@@ -1,0 +1,99 @@
+{
+  "name": "Report",
+  "type": "object",
+  "properties": {
+    "reporter_id": {
+      "type": "string"
+    },
+    "reported_user_id": {
+      "type": "string"
+    },
+    "reported_name": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "not my type",
+        "fake profile",
+        "inappropriate photos",
+        "harassment",
+        "spam",
+        "underage",
+        "other"
+      ],
+      "enumColors": [
+        "gray",
+        "red",
+        "red",
+        "red",
+        "yellow",
+        "red",
+        "gray"
+      ]
+    },
+    "details": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "report",
+        "pass"
+      ],
+      "default": "report",
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "reviewing",
+        "resolved",
+        "dismissed"
+      ],
+      "default": "open"
+    },
+    "admin_note": {
+      "type": "string"
+    },
+    "action_taken": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "reporter_id",
+    "reported_user_id",
+    "reason"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.reporter_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "data.reporter_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
